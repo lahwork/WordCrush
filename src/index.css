@@ -1,0 +1,628 @@
+/* ═══════════════════════════════════════════════
+   WordCrush – LIGHT JOYFUL THEME
+   Apple-quality animations, candy-crush vibes
+═══════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Warm, joyful light palette */
+    --sky: #87ceeb;
+    --cloud: #fff9f0;
+    --peach: #ffcba4;
+    --mint: #a8f0c6;
+    --lavender: #dbb4f7;
+    --lemon: #fff176;
+    --coral: #ff8a80;
+    --pink: #ff6ec7;
+    --purple: #9b2eff;
+    --blue: #1aa6ff;
+    --teal: #00d4aa;
+    --green: #22e86e;
+    --yellow: #ffd700;
+    --orange: #ff8c1a;
+    --red: #ff3f52;
+
+    /* Smooth easing — Apple-style spring */
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #2d1b4e;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════
+   LIGHT BACKGROUND SYSTEM
+══════════════════════════════════════ */
+
+/* Main warm-sky gradient with the new beautiful Candy Crush-inspired background */
+.scene-stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #f0f8ff url('/assets/Other/bg.png') center/cover no-repeat;
+}
+
+/* Soft cloud puff shapes — very subtle */
+.cloud-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cloud-puff {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    filter: blur(32px);
+    will-change: transform, opacity;
+}
+
+/* ══════════════════════════════════════
+   FLOATING CANDY SCENE
+══════════════════════════════════════ */
+/* Floating items rise upward — smooth GPU-only transform */
+@keyframes candyRise {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+
+    6% {
+        opacity: var(--op, 0.75);
+    }
+
+    94% {
+        opacity: var(--op, 0.75);
+    }
+
+    100% {
+        transform: translate3d(var(--dx, 0px), -110vh, 0) rotate(var(--rot, 40deg)) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Gentle side sway — separate from rise for GPU efficiency */
+@keyframes candySway {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(var(--sway, 16px));
+    }
+}
+
+/* Static bob for background decorations */
+@keyframes candyBob {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(var(--ir, 0deg)) scale(1);
+    }
+
+    50% {
+        transform: translate3d(0, -14px, 0) rotate(var(--ir, 0deg)) scale(1.03);
+    }
+}
+
+/* ══════════════════════════════════════
+   GLASS MORPHISM — LIGHT VERSION
+══════════════════════════════════════ */
+.glass-light {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(24px) saturate(1.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.08),
+        0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    border-radius: 20px;
+}
+
+/* Frosted pill (for stats) */
+.stat-pill {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 5px 10px;
+    text-align: center;
+}
+
+.stat-pill .label {
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(45, 27, 78, 0.45);
+    font-weight: 800;
+}
+
+.stat-pill .value {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #2d1b4e;
+}
+
+/* ══════════════════════════════════════
+   LOGO
+══════════════════════════════════════ */
+.logo-text {
+    font-family: 'Fredoka One', sans-serif;
+    background: linear-gradient(135deg, #ff6ec7, #9b2eff, #1aa6ff, #22e86e, #ffd700);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: logoShimmer 6s linear infinite;
+    filter: drop-shadow(0 2px 8px rgba(155, 46, 255, 0.3));
+}
+
+@keyframes logoShimmer {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+/* ══════════════════════════════════════
+   BUTTONS — Chunky Candy Style
+══════════════════════════════════════ */
+.btn-candy {
+    font-family: 'Fredoka One', sans-serif;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.2s var(--spring),
+        box-shadow 0.2s var(--ease-out),
+        filter 0.15s var(--ease-in-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Candy sheen */
+.btn-candy::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    right: 8px;
+    height: 40%;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.btn-candy:active {
+    transform: scale(0.9) !important;
+}
+
+.btn-candy:hover {
+    filter: brightness(1.06);
+}
+
+.btn-primary-candy {
+    background: linear-gradient(160deg, #ff6ec7 0%, #9b2eff 100%);
+    color: #fff;
+    padding: 14px 36px;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 24px rgba(155, 46, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(0);
+}
+
+.btn-primary-candy:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(155, 46, 255, 0.5);
+}
+
+.btn-secondary-candy {
+    background: rgba(255, 255, 255, 0.85);
+    color: #5b2d8e;
+    border: 2px solid rgba(155, 46, 255, 0.3) !important;
+    padding: 12px 28px;
+    font-size: 1rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-ghost-candy {
+    background: rgba(255, 255, 255, 0.5);
+    color: rgba(45, 27, 78, 0.55);
+    border: 1px solid rgba(45, 27, 78, 0.12) !important;
+    padding: 10px 22px;
+    font-size: 0.88rem;
+}
+
+/* ══════════════════════════════════════
+   VIEW TRANSITIONS — Apple-smooth
+══════════════════════════════════════ */
+.view-enter {
+    animation: viewSlideIn 0.5s var(--spring) both;
+}
+
+@keyframes viewSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ══════════════════════════════════════
+   OVERLAYS
+══════════════════════════════════════ */
+.overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(100, 60, 180, 0.18);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s var(--ease-out) both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.overlay-panel {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 248, 255, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 32px;
+    padding: 32px 26px;
+    text-align: center;
+    max-width: 360px;
+    width: 92%;
+    color: #2d1b4e;
+    box-shadow: 0 24px 80px rgba(100, 60, 180, 0.25), 0 4px 24px rgba(0, 0, 0, 0.12);
+    animation: panelSpring 0.55s var(--spring) both;
+    position: relative;
+    overflow: hidden;
+}
+
+.overlay-panel::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -10%;
+    right: -10%;
+    height: 50%;
+    background: radial-gradient(ellipse, rgba(255, 182, 193, 0.35) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes panelSpring {
+    from {
+        transform: scale(0.75) translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ══════════════════════════════════════
+   STAR SHAPES
+══════════════════════════════════════ */
+.star-shape {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    transition: all 0.35s var(--spring);
+}
+
+.result-star-item {
+    width: 52px;
+    height: 52px;
+    background: rgba(200, 180, 240, 0.3);
+    display: inline-block;
+    transition: all 0.4s var(--spring);
+}
+
+.result-star-item.earned {
+    background: var(--yellow);
+    filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.8));
+    transform: scale(1.3) rotate(5deg);
+    animation: starEarn 0.55s var(--spring) both;
+}
+
+@keyframes starEarn {
+    0% {
+        transform: scale(0) rotate(-30deg);
+    }
+
+    70% {
+        transform: scale(1.5) rotate(8deg);
+    }
+
+    100% {
+        transform: scale(1.3) rotate(5deg);
+    }
+}
+
+/* ══════════════════════════════════════
+   MAP NODE
+══════════════════════════════════════ */
+.map-node {
+    position: relative;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    transition: transform 0.25s var(--spring), box-shadow 0.25s var(--ease-out);
+    transform-style: preserve-3d;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.map-node:hover {
+    transform: scale(1.14) translateY(-3px);
+}
+
+.map-node:active {
+    transform: scale(0.9);
+}
+
+.map-node.unlocked {
+    animation: nodePulse 2.8s var(--ease-in-out) infinite;
+}
+
+.map-node.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+@keyframes nodePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(155, 46, 255, 0.3), 0 0 0 0 rgba(155, 46, 255, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 8px 28px rgba(155, 46, 255, 0.5), 0 0 0 8px rgba(155, 46, 255, 0);
+    }
+}
+
+.map-node.boss.unlocked {
+    animation: bossGlow 2s var(--ease-in-out) infinite;
+}
+
+@keyframes bossGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 24px rgba(255, 215, 0, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 8px 40px rgba(255, 215, 0, 0.9), 0 0 0 8px rgba(255, 215, 0, 0);
+    }
+}
+
+/* ══════════════════════════════════════
+   WORD TILE MINI (in word bar)
+══════════════════════════════════════ */
+.word-tile-mini {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    animation: tilePop 0.2s var(--spring) both;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* Sheen */
+.word-tile-mini::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 52%;
+    height: 30%;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.word-tile-mini.wt-valid {
+    border-color: #22e86e;
+    box-shadow: 0 0 18px rgba(34, 232, 110, 0.5), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes tilePop {
+    from {
+        transform: scale(0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* ══════════════════════════════════════
+   PROGRESS STARS
+══════════════════════════════════════ */
+.prog-star {
+    transition: all 0.35s var(--spring);
+}
+
+.prog-star.lit {
+    background: #ffd700 !important;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.9));
+    transform: scale(1.6) !important;
+    animation: starEarn 0.45s var(--spring);
+}
+
+/* ══════════════════════════════════════
+   RAINBOW EDGE STRIPS
+══════════════════════════════════════ */
+.candy-strip-top,
+.candy-strip-bottom {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 5px;
+    z-index: 999;
+    pointer-events: none;
+    background: linear-gradient(90deg, #ff6ec7, #ff8c1a, #ffd700, #22e86e, #1aa6ff, #9b2eff, #ff6ec7);
+    background-size: 400%;
+    animation: stripSlide 5s linear infinite;
+}
+
+.candy-strip-top {
+    top: 0;
+}
+
+.candy-strip-bottom {
+    bottom: 0;
+    transform: scaleX(-1);
+}
+
+@keyframes stripSlide {
+    0% {
+        background-position: 0%
+    }
+
+    100% {
+        background-position: 400%
+    }
+}
+
+/* ══════════════════════════════════════
+   HINT TOAST
+══════════════════════════════════════ */
+.hint-toast {
+    position: fixed;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: linear-gradient(135deg, #ffd700, #ff9800);
+    color: #3d1500;
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 0.95rem;
+    padding: 11px 24px;
+    border-radius: 32px;
+    box-shadow: 0 6px 24px rgba(255, 152, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--spring);
+    pointer-events: none;
+    z-index: 400;
+    white-space: nowrap;
+}
+
+.hint-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ══════════════════════════════════════
+   COMBO DISPLAY
+══════════════════════════════════════ */
+@keyframes comboPop {
+    0% {
+        transform: scale(2.2)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+.combo-pop {
+    animation: comboPop 0.4s var(--ease-out) both;
+}
+
+@keyframes comboBlast {
+    0% {
+        transform: translate(-50%, -100%) scale(0.3) rotate(-15deg);
+        opacity: 0;
+    }
+
+    15% {
+        transform: translate(-50%, -50%) scale(1.4) rotate(5deg);
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+
+    35% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
+        filter: brightness(1);
+    }
+
+    55% {
+        transform: translate(-50%, -50%) scale(1.1) rotate(0deg);
+        opacity: 1;
+    }
+
+    85% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -20%) scale(1.3);
+        opacity: 0;
+        filter: blur(4px);
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(155, 46, 255, 0.2);
+    border-radius: 4px;
+}

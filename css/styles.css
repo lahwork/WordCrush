@@ -1,0 +1,86 @@
+/* styles.css – Base resets and shared keyframes only.
+   All component styles live in game-ui.css */
+
+/* Extra level-node styles needed by ui.js */
+.node-candy-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.level-node.locked .node-candy-img {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.level-node.unlocked .node-candy-img {
+  opacity: 1;
+}
+
+.level-node.completed .node-candy-img {
+  opacity: 0.95;
+  filter: saturate(1.3);
+}
+
+.node-stars-row {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+}
+
+.node-star {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.node-star.lit {
+  background: #ffe03d;
+  filter: drop-shadow(0 0 3px rgba(255, 224, 61, 0.9));
+}
+
+.node-lock {
+  width: 22px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px 4px 3px 3px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.node-lock::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 3px;
+  width: 16px;
+  height: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+
+/* Words-found text in game view */
+.words-count {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+/* Combo fire effect */
+.combo-display {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 0.85rem;
+  color: #ffe03d;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.combo-display.active {
+  opacity: 1;
+}

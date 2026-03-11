@@ -1,0 +1,18 @@
+{
+    "sourceFile": ".gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1773242503484,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1773242503484,
+            "name": "Commit-0",
+            "content": "# Dependencies\r\nnode_modules/\r\n\r\n# Build outputs\r\ndist/\r\nbuild/\r\n.next/\r\nout/\r\n\r\n# Environment variables\r\n.env\r\n.env.local\r\n.env.development.local\r\n.env.test.local\r\n.env.production.local\r\n\r\n# Logs\r\nlogs/\r\n*.log\r\nnpm-debug.log*\r\nyarn-debug.log*\r\nyarn-error.log*\r\n\r\n# OS files\r\n.DS_Store\r\nThumbs.db\r\n\r\n# IDE / Editor\r\n.vscode/\r\n.idea/\r\n*.suo\r\n*.ntvs*\r\n*.njsproj\r\n*.sln\r\n\r\n# Cache\r\n.cache/\r\n.parcel-cache/\r\n.eslintcache\r\n\r\n# Testing\r\ncoverage/\r\n\r\n# Misc\r\n*.pem\r\n.yarn/cache"
+        }
+    ]
+}
