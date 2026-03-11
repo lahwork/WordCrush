@@ -72,17 +72,24 @@ export default class GameEngine {
 
   // ─── Sizing ───────────────────────────────────────────────────────
   _sizeCanvas() {
-    this.padding = 40; // Expand internal canvas so effects don't clip!
     const wrap = this.canvas.parentElement.parentElement; // The flex container!
-    // Make grid 85% of available space visually
     const baseW = (wrap ? wrap.clientWidth  : window.innerWidth);
     const baseH = (wrap ? wrap.clientHeight : window.innerHeight);
-    const avw  = (baseW * 0.85) - 10 - this.padding*2;
-    const avh  = (baseH * 0.85) - 10 - this.padding*2;
+    const isMobile = baseW < 600;
+
+    this.padding = isMobile ? 15 : 40; // Less padding on mobile
+    const wPct = isMobile ? 0.98 : 0.85;
+    const hPct = isMobile ? 0.95 : 0.85;
+
+    const avw  = (baseW * wPct) - this.padding*2;
+    const avh  = (baseH * hPct) - this.padding*2;
+    
     const cellW = Math.floor(avw / this.S.cols);
-    const cellH = Math.floor(avh / this.S.rows);
-    // Increase grid tile size drastically
-    this.cellSize = Math.max(68, Math.min(cellW, cellH, 180));
+    const cellH = Math.floor(avh / Math.max(this.S.rows, 5)); // prevent huge heights on short grids
+
+    // Remove the hardcoded Math.max(68, ...) which caused mobile overflow
+    this.cellSize = Math.max(25, Math.min(cellW, cellH, 180));
+
     this.canvas.width  = (this.S.cols * this.cellSize) + this.padding*2;
     this.canvas.height = (this.S.rows * this.cellSize) + this.padding*2;
   }

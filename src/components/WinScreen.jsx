@@ -28,27 +28,27 @@ export default function WinScreen({ onDone }) {
   return (
     <div className="overlay-backdrop" style={{ zIndex: 900, opacity, transition: 'opacity 0.3s ease' }}>
       <div className="overlay-panel" style={{
-        /* Using max-content and padding to hug the video tightly */
-        height: '70vh', padding: '3vh', textAlign: 'center',
+        width: '90vw', maxWidth: '400px',
+        minHeight: '400px', padding: '24px', textAlign: 'center',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between',
         background: 'linear-gradient(135deg, #fff 0%, #ffe6f0 100%)',
         margin: '0 auto' 
       }}>
         
-        <div>
-          <h2 style={{ fontFamily: "'Fredoka One',sans-serif", color: '#ff3fa3', marginBottom: '1vh', fontSize: '5vh', letterSpacing: '1px' }}>
+        <div style={{width:'100%'}}>
+          <h2 style={{ fontFamily: "'Fredoka One',sans-serif", color: '#ff3fa3', marginBottom: '8px', fontSize: '2.5rem', letterSpacing: '1px' }}>
             Sweet!
           </h2>
-          <div style={{ fontFamily: "'Fredoka One',sans-serif", color: '#5b2d8e', fontSize: '2.5vh', marginBottom: '2vh' }}>
+          <div style={{ fontFamily: "'Fredoka One',sans-serif", color: '#5b2d8e', fontSize: '1.2rem', marginBottom: '16px' }}>
             You won! 🎉
           </div>
         </div>
         
         <div style={{
-          /* Force exact 16:9 aspect ratio matching the video so there are no black bars */
-          height: '40vh', aspectRatio: '16 / 9', borderRadius: 16, overflow: 'hidden',
+          width: '100%',
+          aspectRatio: '16 / 9', borderRadius: 16, overflow: 'hidden',
           boxShadow: '0 8px 30px rgba(255,63,163,0.3)',
-          marginBottom: '2vh',
+          marginBottom: '24px',
           background: '#000',
           position: 'relative'
         }}>
@@ -59,7 +59,7 @@ export default function WinScreen({ onDone }) {
           />
         </div>
 
-        <button className="btn-candy btn-primary-candy" onClick={dismiss} style={{ width: '80%', fontSize: '3vh', padding: '2vh' }}>
+        <button className="btn-candy btn-primary-candy" onClick={dismiss} style={{ width: '80%', fontSize: '1.2rem', padding: '14px' }}>
           Next ➔
         </button>
         

@@ -413,16 +413,16 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
       {showEnergyPrompt && (
         <div className="overlay-backdrop" style={{zIndex:900}}>
           <div className="overlay-panel" style={{
-            width: '70vw', maxWidth: '70vw', height: '70vh', padding: '5%', textAlign: 'center',
+            width: '90vw', maxWidth: '400px', padding: '24px', textAlign: 'center',
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
           }}>
-            <h2 style={{fontFamily:"'Fredoka One',sans-serif", color:'#ff3f52', marginBottom: '2vh', fontSize: '5vh'}}>
+            <h2 style={{fontFamily:"'Fredoka One',sans-serif", color:'#ff3f52', marginBottom: '16px', fontSize: '1.8rem'}}>
               Out of Energy!
             </h2>
-            <p style={{fontSize: '3vh', color:'#5b2d8e', marginBottom: '4vh'}}>
+            <p style={{fontSize: '1.1rem', color:'#5b2d8e', marginBottom: '24px'}}>
               Type a word you saw on the board to refill your energy!
             </p>
-            <form onSubmit={handleEnergyRecharge} style={{width: '90%'}}>
+            <form onSubmit={handleEnergyRecharge} style={{width: '100%'}}>
               <input 
                 type="text" 
                 value={typedWord} 
@@ -430,14 +430,14 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
                 placeholder="Type a word here..."
                 autoComplete="off"
                 style={{
-                  width:'100%', padding:'2vh', fontSize:'3vh', textAlign:'center',
-                  borderRadius:12, border:'2px solid #5b2d8e', marginBottom:'3vh',
+                  width:'100%', padding:'12px', fontSize:'1.2rem', textAlign:'center',
+                  borderRadius:12, border:'2px solid #5b2d8e', marginBottom:'20px',
                   fontFamily:"'Fredoka One',sans-serif", textTransform:'uppercase'
                 }}
               />
               <div style={{display:'flex', gap:10, justifyContent:'center'}}>
-                <button type="submit" className="btn-candy btn-primary-candy" style={{minWidth:'20vw', fontSize: '2.5vh', padding: '1.5vh'}}>Submit</button>
-                <button type="button" className="btn-candy btn-secondary-candy" onClick={()=>setShowEnergyPrompt(false)} style={{minWidth:'20vw', fontSize: '2.5vh', padding: '1.5vh'}}>Cancel</button>
+                <button type="submit" className="btn-candy btn-primary-candy" style={{flex:1, fontSize: '1.1rem', padding: '12px'}}>Submit</button>
+                <button type="button" className="btn-candy btn-secondary-candy" onClick={()=>setShowEnergyPrompt(false)} style={{flex:1, fontSize: '1.1rem', padding: '12px'}}>Cancel</button>
               </div>
             </form>
           </div>
@@ -448,16 +448,16 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
       {showRethinkPrompt && (
         <div className="overlay-backdrop" style={{zIndex:900}}>
           <div className="overlay-panel" style={{
-            width: '70vw', maxWidth: '70vw', height: '70vh', padding: '5%', textAlign: 'center',
+            width: '90vw', maxWidth: '400px', padding: '24px', textAlign: 'center',
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
           }}>
-            <h2 style={{fontFamily:"'Fredoka One',sans-serif", color:'#ff8c1a', marginBottom: '2vh', fontSize: '5vh'}}>
+            <h2 style={{fontFamily:"'Fredoka One',sans-serif", color:'#ff8c1a', marginBottom: '16px', fontSize: '1.8rem'}}>
               Let's Refocus!
             </h2>
-            <p style={{fontSize: '3vh', color:'#5b2d8e', marginBottom: '4vh'}}>
+            <p style={{fontSize: '1.1rem', color:'#5b2d8e', marginBottom: '24px'}}>
               You seem a bit stuck. Type any meaningful word you can see on the board to reset and get 3 Energy!
             </p>
-            <form onSubmit={handleRethinkRecharge} style={{width: '90%'}}>
+            <form onSubmit={handleRethinkRecharge} style={{width: '100%'}}>
               <input 
                 type="text" 
                 value={typedWord} 
@@ -465,14 +465,14 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
                 placeholder="Type word to continue..."
                 autoComplete="off"
                 style={{
-                  width:'100%', padding:'2vh', fontSize:'3vh', textAlign:'center',
-                  borderRadius:12, border:'2px solid #ff8c1a', marginBottom:'3vh',
+                  width:'100%', padding:'12px', fontSize:'1.2rem', textAlign:'center',
+                  borderRadius:12, border:'2px solid #ff8c1a', marginBottom:'20px',
                   fontFamily:"'Fredoka One',sans-serif", textTransform:'uppercase'
                 }}
               />
               <div style={{display:'flex', gap:10, justifyContent:'center'}}>
                 {/* Notice - NO Cancel button here, forcing completion */}
-                <button type="submit" className="btn-candy btn-primary-candy" style={{minWidth:'30vw', fontSize: '2.5vh', padding: '1.5vh'}}>Submit</button>
+                <button type="submit" className="btn-candy btn-primary-candy" style={{width:'100%', fontSize: '1.1rem', padding: '12px'}}>Submit</button>
               </div>
             </form>
           </div>
