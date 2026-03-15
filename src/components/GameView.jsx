@@ -33,7 +33,14 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
   const [showWin,   setShowWin]   = useState(false);
   const [toastVis,  setToastVis]  = useState(false);
   const [comboPopup,setComboPopup]= useState(null); // { val: 2|3|4|5, id: Date.now() }
+  const [isTablet,  setIsTablet]  = useState(window.innerWidth >= 600);
   const toastTimer = useRef(null);
+
+  useEffect(() => {
+    const handleResize = () => setIsTablet(window.innerWidth >= 600);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   function getImages() {
     const cache = imgCacheRef.current;
@@ -296,28 +303,40 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
         </div>
       </div>
 
-      {/* ═══ BOTTOM ACTION BAR ═══════════════════════════════════════ */}
+      {/* ═══ ACTION BAR (BOTTOM OR LEFT SIDEBAR) ═══════════════════ */}
       <div style={{
-        flexShrink:0, height: BOTTOM_H,
-        display:'flex', alignItems:'center', justifyContent:'space-around',
-        padding:'0 20px',
+        flexShrink:0,
+        height: isTablet ? 'auto' : BOTTOM_H,
+        width: isTablet ? 100 : '100%',
+        position: isTablet ? 'absolute' : 'relative',
+        left: isTablet ? 12 : 0,
+        top: isTablet ? '50%' : 'auto',
+        transform: isTablet ? 'translateY(-50%)' : 'none',
+        display:'flex', 
+        flexDirection: isTablet ? 'column' : 'row',
+        alignItems:'center', justifyContent: isTablet ? 'center' : 'space-around',
+        padding: isTablet ? '20px 10px' : '0 20px',
         background:'rgba(255,255,255,0.88)',
         backdropFilter:'blur(28px) saturate(2)',
         WebkitBackdropFilter:'blur(28px) saturate(2)',
-        borderTop:'1px solid rgba(255,255,255,0.95)',
-        boxShadow:'0 -4px 24px rgba(0,0,0,0.07)',
-        position:'relative', zIndex:20,
-          gap: 12,
+        border: isTablet ? '1px solid rgba(255,255,255,0.95)' : 'none',
+        borderTop: isTablet ? 'none' : '1px solid rgba(255,255,255,0.95)',
+        borderRadius: isTablet ? 24 : 0,
+        boxShadow: isTablet ? '0 10px 40px rgba(0,0,0,0.1)' : '0 -4px 24px rgba(0,0,0,0.07)',
+        zIndex:20,
+        gap: 16,
       }}>
         {/* Home button */}
         <button
           onClick={onReturnMap}
           style={{
-            flex:1, maxWidth:140, height:50, borderRadius:18,
+            width: isTablet ? '100%' : 'auto',
+            flex: isTablet ? 'none' : 1, 
+            maxWidth:140, height:60, borderRadius:18,
             cursor:'pointer',
             background:'linear-gradient(135deg,rgba(91,45,142,0.12),rgba(155,46,255,0.15))',
             border:'1.5px solid rgba(155,46,255,0.2)',
-            display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:1,
+            display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:4,
             transition:'all .22s cubic-bezier(0.34,1.56,0.64,1)',
             color:'#5b2d8e',
           }}
@@ -351,13 +370,15 @@ export default function GameView({ level, energy, onEnergyChange, onEnd, onRetur
         <button
           onClick={handleHint}
           style={{
-            flex:1, maxWidth:160, height:50, borderRadius:18,
+            width: isTablet ? '100%' : 'auto',
+            flex: isTablet ? 'none' : 1, 
+            maxWidth:160, height:60, borderRadius:18,
             border:'none', cursor:'pointer',
             background: myEnergy>0
               ? 'linear-gradient(135deg,#ffd700,#ff9800)'
               : 'rgba(200,200,200,0.8)',
             boxShadow: myEnergy>0 ? '0 4px 18px rgba(255,152,0,0.35)' : 'none',
-            display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:1,
+            display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:4,
             transition:'all .22s cubic-bezier(0.34,1.56,0.64,1)',
             position:'relative',
           }}

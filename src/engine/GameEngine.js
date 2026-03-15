@@ -77,9 +77,9 @@ export default class GameEngine {
     const baseH = (wrap ? wrap.clientHeight : window.innerHeight);
     const isMobile = baseW < 600;
 
-    this.padding = isMobile ? 15 : 40; // Less padding on mobile
-    const wPct = isMobile ? 0.98 : 0.85;
-    const hPct = isMobile ? 0.95 : 0.85;
+    this.padding = isMobile ? 15 : 20; 
+    const wPct = isMobile ? 0.98 : 0.95;
+    const hPct = isMobile ? 0.95 : 0.95;
 
     const avw  = (baseW * wPct) - this.padding*2;
     const avh  = (baseH * hPct) - this.padding*2;
@@ -87,7 +87,7 @@ export default class GameEngine {
     const cellW = Math.floor(avw / this.S.cols);
     const cellH = Math.floor(avh / Math.max(this.S.rows, 5)); // prevent huge heights on short grids
 
-    // Remove the hardcoded Math.max(68, ...) which caused mobile overflow
+    // Adjusted max scaling to allow bigger iPad tiles without overflow
     this.cellSize = Math.max(25, Math.min(cellW, cellH, 180));
 
     this.canvas.width  = (this.S.cols * this.cellSize) + this.padding*2;
@@ -542,7 +542,7 @@ export default class GameEngine {
     });
   }
   _drawTile(t, col, row) {
-    const sz=this.cellSize-8, pad=4;
+    const sz=this.cellSize-4, pad=2; // Increased size to fill cell more
     let x=col*this.cellSize+pad, y=t.y+pad;
     if(t.shakeT>0) x+=Math.sin(this.lastTs*.06)*t.shakeT*7;
     
@@ -550,8 +550,8 @@ export default class GameEngine {
     let hintScale = 1;
     let hintBright = false;
     if (t.isWordHint) {
-      // Very obvious visual scale for the apraxia patient
-      hintScale = 1.08 + Math.sin(this.lastTs * 0.0035 + (t.seedPhase || 0)) * 0.08;
+      // Made the word hint pop significantly larger for apraxia patients
+      hintScale = 1.1 + Math.sin(this.lastTs * 0.004 + (t.seedPhase || 0)) * 0.1;
       hintBright = true;
     }
     
@@ -595,8 +595,8 @@ export default class GameEngine {
     if(img&&img.complete&&img.naturalWidth>0){
       const iSz=sz*.88; this.ctx.drawImage(img,-iSz/2,-iSz/2,iSz,iSz);
     } else {
-      this.ctx.fillStyle='#fff'; this.ctx.strokeStyle='rgba(0,0,0,0.4)'; this.ctx.lineWidth=3;
-      this.ctx.font=`bold ${Math.floor(sz*.5)}px 'Fredoka One',Impact,sans-serif`;
+      this.ctx.fillStyle='#fff'; this.ctx.strokeStyle='rgba(0,0,0,0.5)'; this.ctx.lineWidth=4;
+      this.ctx.font=`bold ${Math.floor(sz*.65)}px 'Fredoka One',Impact,sans-serif`; // Increased font from .5 to .65
       this.ctx.textAlign='center'; this.ctx.textBaseline='middle';
       this.ctx.strokeText(t.letter,0,1); this.ctx.fillText(t.letter,0,0);
     }

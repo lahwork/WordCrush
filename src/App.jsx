@@ -4,6 +4,7 @@ import LoadingScreen   from './components/LoadingScreen.jsx';
 import CandyScene      from './components/CandyScene.jsx';
 import MapView         from './components/MapView.jsx';
 import GameView        from './components/GameView.jsx';
+import FillLettersView from './components/FillLettersView.jsx';
 
 export default function App() {
   const [view, setView]     = useState('loading'); // loading | map | game
@@ -59,17 +60,31 @@ export default function App() {
       )}
 
       {view === 'game' && activeLevel && (
-        <GameView
-          key={`game-${activeLevel.id}`}
-          level={activeLevel}
-          energy={energy}
-          onEnergyChange={setEnergy}
-          onEnd={handleGameEnd}
-          onReturnMap={handleReturnToMap}
-          winData={winData}
-          levels={levels}
-          onPlayNext={lv => handlePlayLevel(lv)}
-        />
+        activeLevel.gameType === 'fill_letters' ? (
+          <FillLettersView
+            key={`game-fill-${activeLevel.id}`}
+            level={activeLevel}
+            energy={energy}
+            onEnergyChange={setEnergy}
+            onEnd={handleGameEnd}
+            onReturnMap={handleReturnToMap}
+            winData={winData}
+            levels={levels}
+            onPlayNext={lv => handlePlayLevel(lv)}
+          />
+        ) : (
+          <GameView
+            key={`game-${activeLevel.id}`}
+            level={activeLevel}
+            energy={energy}
+            onEnergyChange={setEnergy}
+            onEnd={handleGameEnd}
+            onReturnMap={handleReturnToMap}
+            winData={winData}
+            levels={levels}
+            onPlayNext={lv => handlePlayLevel(lv)}
+          />
+        )
       )}
     </>
   );

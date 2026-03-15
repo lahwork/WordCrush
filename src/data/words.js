@@ -2,7 +2,7 @@
 import englishDictionary from 'an-array-of-english-words';
 
 export const NAMES = [
-  'MALEESHA', 'KAVINDU', 'SANDUN', 'THAKSHILA', 'ROHITHA', 'GRATION', 'JAYAWEERA',
+  'MALEESHA', 'KAVINDU', 'SHILA', 'SANDUN', 'THAKSHILA', 'ROHITHA', 'GRATION', 'JAYAWEERA',
   'MOTHER', 'FATHER', 'BROTHER', 'SISTER', 'UNCLE', 'AUNT'
 ];
 
